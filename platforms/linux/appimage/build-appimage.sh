@@ -52,7 +52,7 @@ trap 'rm -rf "$WORK_DIR"' EXIT
 APPDIR="$WORK_DIR/nzbget.AppDir"
 mkdir -p "$APPDIR/bin" "$APPDIR/shared/bin" "$OUTPUT_DIR"
 gcc -Wall -Wextra -Werror -o "$WORK_DIR/nzbget-desktop" \
-	"$SCRIPT_DIR/nzbget-desktop.c" $(pkg-config --cflags --libs webkit2gtk-4.1)
+	"$SCRIPT_DIR/nzbget-desktop.c" $(pkg-config --cflags --libs webkit2gtk-4.1 ayatana-appindicator3-0.1)
 WEBKIT_LIBDIR=$(pkg-config --variable=libdir webkit2gtk-4.1)
 WEBKIT_DIR="$WEBKIT_LIBDIR/webkit2gtk-4.1"
 LINUXDEPLOY="$WORK_DIR/linuxdeploy-${ARCH}.AppImage"

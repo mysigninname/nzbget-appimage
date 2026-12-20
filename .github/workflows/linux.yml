@@ -100,8 +100,8 @@ jobs:
       run: |
         apt-get update
         DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
-          build-essential ca-certificates curl file git librsvg2-dev \
-          libwebkit2gtk-4.1-dev patchelf pkg-config squashfs-tools
+          build-essential ca-certificates curl file git libayatana-appindicator3-dev librsvg2-dev \
+          libwebkit2gtk-4.1-dev patchelf pkg-config squashfs-tools xvfb xauth dbus-x11
 
     - name: Checkout
       uses: actions/checkout@v6
@@ -115,6 +115,10 @@ jobs:
     - name: Test launcher
       run: |
         sh platforms/linux/appimage/test-launcher.sh
+        gcc -Wall -Wextra -Werror -o /tmp/test-desktop \
+          platforms/linux/appimage/test-desktop.c \
+          $(pkg-config --cflags --libs webkit2gtk-4.1 ayatana-appindicator3-0.1)
+        xvfb-run -a dbus-run-session -- /tmp/test-desktop
 
     - name: Build AppImage
       env:

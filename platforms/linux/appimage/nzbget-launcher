@@ -17,6 +17,7 @@ if [ "$#" -ne 0 ]; then
 fi
 
 DESKTOP="$APPDIR/usr/bin/nzbget-desktop"
+export NZBGET_DESKTOP_BINARY="$NZBGET" NZBGET_DESKTOP_CONFIG="$CONFIG_FILE"
 run_desktop() (
 	cd "$APPDIR"
 	export LD_LIBRARY_PATH="$APPDIR/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"

@@ -2,8 +2,17 @@
 
 The Linux release workflow creates Sharun-based AppImages for x86_64 and
 aarch64. Launching the AppImage opens the NZBGet web interface in a desktop
-window. Closing the window stops the server started by that window; an
-already-running NZBGet server is left running.
+window. The tray menu shows download status and speed, opens the window, and
+pauses or resumes downloading, post-processing, and NZB scanning together.
+**Quit** closes the desktop and stops NZBGet, including an already-running
+server connected to the desktop. **Options > Quit NZBGet** does the same.
+
+Under **Options**, enable **Keep running in tray when the window closes** to
+keep the server and tray icon active after closing the window. By default,
+closing the window stops the connected server, including one that was already
+running. A desktop environment that supports
+StatusNotifier/AppIndicator icons is required for the tray; if no tray is
+available, closing the window cannot hide the application.
 
 Make the downloaded AppImage executable, then run it.
 
