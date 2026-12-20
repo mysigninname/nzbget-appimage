@@ -10,4 +10,8 @@ if [ ! -f "$CONFIG_FILE" ]; then
 	cp "$APPDIR/shared/bin/webui/nzbget.conf.template" "$CONFIG_FILE"
 fi
 
+if [ "$#" -eq 0 ]; then
+	set -- -D
+fi
+
 exec "$APPDIR/shared/bin/nzbget" -c "$CONFIG_FILE" "$@"

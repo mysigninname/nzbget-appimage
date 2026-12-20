@@ -72,6 +72,7 @@ curl -fsSL --retry 3 "https://raw.githubusercontent.com/VHSgunzo/sharun/${SHARUN
 sed -i \
 	-e 's|^MainDir=.*|MainDir=~/downloads|' \
 	-e 's|^ScriptDir=.*|ScriptDir=${MainDir}/scripts|' \
+	-e 's|^ControlIP=.*|ControlIP=127.0.0.1|' \
 	"$APPDIR/shared/bin/webui/nzbget.conf.template"
 
 APPIMAGETOOL="$WORK_DIR/appimagetool-x86_64.AppImage"
@@ -85,6 +86,10 @@ if [ ! -x "$APPIMAGETOOL_EXTRACTED" ]; then
 fi
 
 OUTPUT="$OUTPUT_DIR/nzbget-${VERSION}${VERSION_SUFFIX}-${ARCH}.AppImage"
-ARCH="$ARCH" "$APPIMAGETOOL_EXTRACTED" --no-appstream "$APPDIR" "$OUTPUT"
+RUNTIME="$WORK_DIR/runtime-$ARCH"
+curl -fsSL --retry 3 \
+	"https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-$ARCH" \
+	-o "$RUNTIME"
+ARCH="$ARCH" "$APPIMAGETOOL_EXTRACTED" --runtime-file "$RUNTIME" --no-appstream "$APPDIR" "$OUTPUT"
 chmod +x "$OUTPUT"
 echo "Created AppImage: $OUTPUT"

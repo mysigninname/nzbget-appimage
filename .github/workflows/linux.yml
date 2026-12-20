@@ -124,7 +124,7 @@ jobs:
         retention-days: 5
 
   build-installer:
-    needs: [prepare-build-matrix, build-bin]
+    needs: [prepare-build-matrix, build-bin, build-appimage]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
