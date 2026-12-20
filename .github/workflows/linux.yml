@@ -80,6 +80,49 @@ jobs:
         path: build/dist/*.tar.gz
         retention-days: 5
 
+  build-appimage:
+    needs: [prepare-build-matrix, build-bin]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, aarch64]
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v6
+
+    - name: Download binary archive
+      uses: actions/download-artifact@v8
+      with:
+        name: nzbget-linux-bin-${{ matrix.arch }}-release
+        path: build/appimage/input
+
+    - name: Install AppImage tooling
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends -y squashfs-tools
+
+    - name: Build AppImage
+      env:
+        BUILD_DATE: ${{ needs.prepare-build-matrix.outputs.build_date }}
+      run: |
+        ARCHIVE=$(find build/appimage/input -maxdepth 1 -type f -name '*.tar.gz' -print -quit)
+        if [ -z "$ARCHIVE" ]; then
+          echo "ERROR: Linux binary archive not found"
+          exit 1
+        fi
+        bash platforms/linux/appimage/build-appimage.sh "$ARCHIVE" "${{ matrix.arch }}" build/dist
+
+    - name: Upload AppImage artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: nzbget-linux-appimages-${{ matrix.arch }}
+        path: build/dist/*.AppImage
+        retention-days: 5
+
   build-installer:
     needs: [prepare-build-matrix, build-bin]
     runs-on: ubuntu-24.04

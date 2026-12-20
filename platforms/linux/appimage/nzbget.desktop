@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NZBGet
+Comment=Efficient Usenet downloader
+Exec=AppRun -D
+Icon=nzbget
+Terminal=false
+Categories=Network;FileTransfer;

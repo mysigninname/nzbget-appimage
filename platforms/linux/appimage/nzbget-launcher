@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+CONFIG_HOME=${XDG_CONFIG_HOME:-"$HOME/.config"}
+CONFIG_DIR="$CONFIG_HOME/nzbget"
+CONFIG_FILE="$CONFIG_DIR/nzbget.conf"
+
+mkdir -p "$CONFIG_DIR"
+if [ ! -f "$CONFIG_FILE" ]; then
+	cp "$APPDIR/shared/bin/webui/nzbget.conf.template" "$CONFIG_FILE"
+fi
+
+exec "$APPDIR/shared/bin/nzbget" -c "$CONFIG_FILE" "$@"

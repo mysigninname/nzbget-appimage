@@ -83,6 +83,10 @@ jobs:
         mkdir -p builds
         mv nzbget-windows-installers/* builds || true
         mv nzbget-linux-installers/* builds || true
+        for DIR in nzbget-linux-appimages-*; do
+          [ -d "$DIR" ] || continue
+          mv "$DIR"/* builds/
+        done
         mv nzbget-android-installers/* builds || true
         mv nzbget-freebsd-installers/* builds || true
         mv nzbget-osx-installers/* builds || true
@@ -101,7 +105,7 @@ jobs:
         echo "nzbget_signatures({" | tee $SIGS_FILE
         echo | tee -a $SIGS_FILE
 
-        for FILE in *.exe *.run *.zip *.spk *.qpkg *.deb *.rpm *.dmg *.flatpak; do
+        for FILE in *.exe *.run *.AppImage *.zip *.spk *.qpkg *.deb *.rpm *.dmg *.flatpak; do
             [ -f $FILE ] || continue
 
             MD5=$(openssl dgst -md5 $FILE | cut -d ' ' -f 2)
@@ -136,6 +140,8 @@ jobs:
         name: |
           nzbget-windows-installers
           nzbget-linux-installers
+          nzbget-linux-appimages-x86_64
+          nzbget-linux-appimages-aarch64
           nzbget-android-installers
           nzbget-freebsd-installers
           nzbget-osx-installers
