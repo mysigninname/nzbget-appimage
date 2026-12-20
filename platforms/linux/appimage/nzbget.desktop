@@ -2,7 +2,7 @@
 Type=Application
 Name=NZBGet
 Comment=Efficient Usenet downloader
-Exec=AppRun -D
+Exec=AppRun
 Icon=nzbget
 Terminal=false
 Categories=Network;FileTransfer;

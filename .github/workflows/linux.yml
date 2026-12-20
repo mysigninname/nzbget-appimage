@@ -82,14 +82,26 @@ jobs:
 
   build-appimage:
     needs: [prepare-build-matrix, build-bin]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    runs-on: ${{ matrix.runner }}
+    container: ubuntu:22.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        arch: [x86_64, aarch64]
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
 
     steps:
+
+    - name: Install AppImage and desktop tooling
+      run: |
+        apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
+          build-essential ca-certificates curl file git librsvg2-dev \
+          libwebkit2gtk-4.1-dev patchelf pkg-config squashfs-tools
 
     - name: Checkout
       uses: actions/checkout@v6
@@ -100,10 +112,9 @@ jobs:
         name: nzbget-linux-bin-${{ matrix.arch }}-release
         path: build/appimage/input
 
-    - name: Install AppImage tooling
+    - name: Test launcher
       run: |
-        sudo apt-get update
-        sudo apt-get install --no-install-recommends -y squashfs-tools
+        sh platforms/linux/appimage/test-launcher.sh
 
     - name: Build AppImage
       env:
